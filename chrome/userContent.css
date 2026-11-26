@@ -17,7 +17,7 @@
 		.top-sites-list {
 			--top-sites-max-per-row: 8; /* Change amount of pinned sites per row */
 		}
-		
+
 		html.private {
 			background: none !important;
 		}
@@ -154,7 +154,7 @@
 				}
 			}
 		}
-		
+
 		.nova-enabled.container {
 			grid-template-columns: auto-fill !important;
 			grid-auto-rows: 0 !important;
@@ -167,7 +167,7 @@
 		/* Remove empty space above shortcuts */
 		.logo-and-wordmark-wrapper {display: none !important;}
 		.nova-outer-wrapper {padding-top: 250px !important;}
-		
+
 
 		@keyframes invokeUp {
 			0% {
@@ -486,7 +486,7 @@
 				background-size: 24px !important;
 			}
 		}
-		
+
 		img[src="chrome://global/skin/icons/delete.svg"] {
 			content: url(icons/delete.svg) !important;
 			fill: var(--criticalBadge) !important;
@@ -506,16 +506,16 @@
 				}
 			}
 		}
-		
+
 		/* === Widgets === */
 		.widgets-title-container {
 			margin-top: 48px !important;
-			
+
 			& h1 {
 				font-size: 18px !important;
 			}
 		}
-		
+
 		.lists-title {
 			font-size: 16px !important;
 			color: var(--textPrimary) !important;
@@ -523,42 +523,42 @@
 			padding: 0 !important;
 			margin: -10px 0 0 0 !important;
 		}
-		
+
 		/* Weather */
 		.weather-widget {
 			transform: translateX(-16px) !important;
 		}
-		
+
 		.widget, .clocks-widget {
 			outline: 1px solid var(--cardOutline);
 			border-radius: 7px !important;
 			background-color: var(--button) !important;
 		}
-		
+
 		.nova-enabled .weather-widget.small-widget {
 			outline: 1px solid var(--cardOutline);
 			border-radius: 7px !important;
 			background-color: var(--button) !important;
-			
+
 			& h3 {
 				color: var(--textPrimary) !important;
 				margin: 0 !important;
 			}
-			
+
 			.weather-conditions-view {
 				margin: -18px 0 16px 0 !important;
 			}
-			
+
 			.weather-info-link {
 				display: flex !important;
-				
+
 				.weather-icon-column {background-color: transparent !important;}
 				span {
 					width: 32px !important;
 					height: 32px !important;
 				}
 			}
-			
+
 			.forecast-footer{display: none !important;}
 		}
 
@@ -662,6 +662,36 @@
 				box-shadow: var(--dialogShadowDark) !important;
 			}
 		}
+
+		@media -moz-pref("browser.nova.enabled") {
+			.nova-tagline {
+				font-size: 24px !important;
+				font-weight: 600 !important;
+				margin-bottom: 30px !important;
+			}
+
+			.showPrivate {
+				transform: translateY(30%) !important;
+
+				& .info-border {
+					padding: 4px !important;
+					border-radius: 4px !important;
+					margin: 0 !important;
+
+					& #info-body {
+						margin: 0 0 0 -16px !important;
+					}
+					& *:not(a) {
+						color: var(--textPrimary) !important;
+					}
+				}
+			}
+			@media not (prefers-contrast) {
+				html.private body::before {
+					background: unset !important;
+				}
+			}
+		}
 }
 
 /*  ========== Built-in pages control ==========  */
@@ -684,7 +714,7 @@
 		font-size: 24px !important;
 		margin-bottom: 8px !important;
 	}
-	
+
 	.info-border {
 		background-color: transparent !important;
 		box-shadow: none !important;
@@ -694,7 +724,7 @@
 	img[src="chrome://global/skin/illustrations/no-connection.svg"] {
 		display: none !important;
 	}
-	
+
 	/* World cup ad */
 	.asrouter-newtab-message-wrapper {
 		display: none !important;
@@ -836,7 +866,7 @@
 			margin-top: 2px;
 		}
 	}
-	
+
 	img[src="chrome://global/skin/icons/edit-outline.svg"] {
 		content: url(icons/edit.svg) !important;
 	}
@@ -1774,6 +1804,7 @@
 	a:not(.sidebar-footer-link, .addon-badge, .top-site-button, .card-outer a, .addon-name-link),
 	.text-link,
 	#private-browsing-myths,
+	#private-window-basics,
 	button.text-link:is(:not([disabled="true"]), :enabled),
 	::part(support-link) {
 		padding: 0 0 !important;
@@ -1782,6 +1813,7 @@
 		max-width: -moz-available !important;
 		width: min-content !important;
 		display: ruby !important;
+		color: var(--accentAuto) !important;
 
 		&:hover {
 			box-shadow: 4px 0 0 var(--textButtonHover),
@@ -1953,8 +1985,8 @@
 	img[src="chrome://global/skin/icons/more.svg"],
 	img[src="chrome://global/skin/media/play-fill.svg"],
 	img[src="chrome://global/skin/icons/delete.svg"]
-	   )
-	 )
+	)
+	)
 	) {
 		background-color: var(--accentAuto) !important;
 		color: var(--in-content-primary-button-text-color) !important;
@@ -1981,7 +2013,7 @@
 			color: var(--in-content-primary-button-text-color) !important;
 		}
 	}
-	
+
 	#main-button:has(img[src="chrome://global/skin/icons/edit-outline.svg"]),
 	#main-button:has(img[src="chrome://global/skin/icons/more.svg"]),
 	#main-button:has(img[src="chrome://global/skin/media/play-fill.svg"]),
@@ -1992,13 +2024,13 @@
 		border: none !important;
 		cursor: default !important;
 		transition: background-color 87ms linear !important;
-		
+
 		& * {font-weight: normal !important; color: var(--textPrimary) !important;}
 		&:hover {background-color: var(--textButtonHover) !important;}
 		&:active {background-color: var(--textButtonPressed) !important;}
 		&:active * {color: var(--textSecondary) !important;}
 	}
-	
+
 	#main-button:has(img[src="chrome://global/skin/media/play-fill.svg"]) {
 		border-radius: 99px !important;
 	}
@@ -2416,10 +2448,10 @@
 		}
 	}
 
-	
-	
+
+
 	.in-menulist {
-		
+
 		menuitem {
 			border-radius: 4px !important;
 			padding-block: 8px 7px !important;
@@ -3210,7 +3242,7 @@
 		#restoreAll,
 		#main-button,
 		#toggle-widgets-size-button,
-	 .lists-add-button
+		.lists-add-button
 		),
 		menulist,
 		.web-appearance-choice,
@@ -3340,7 +3372,7 @@
 		#restoreAll,
 		#main-button,
 		#toggle-widgets-size-button,
-	 .lists-add-button
+		.lists-add-button
 		),
 		menulist,
 		.web-appearance-choice,

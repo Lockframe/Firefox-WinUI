@@ -281,6 +281,9 @@ url-prefix(about:addons) {
 		--fxviewtabrow-element-background-hover: transparent !important;
 		--button-background-color-ghost-active: transparent !important;
 		--button-background-color-ghost-hover: transparent !important;
+		--button-border-radius: 3px !important;
+		--page-nav-button-border-radius: 3px !important;
+		--border-radius-circle: 3px !important;
 
 		scrollbar-color:
 			light-dark(rgb(37 37 37 / .4), rgb(255 255 255 / .4))

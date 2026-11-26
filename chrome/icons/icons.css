@@ -111,7 +111,11 @@ MARK: Win 11 window controls
 }
 
 .tab-close-button {
-  list-style-image: url("close-9px.svg") !important;
+  list-style-image: none !important;
+  background-image: url(chrome-close.svg);
+  background-size: 10px;
+  background-repeat: no-repeat;
+  background-position: center center;
 }
 
 #sidebar-button {
@@ -215,9 +219,16 @@ MARK: Win 11 window controls
 
 #add-ons-button,
 #appMenu-extensions-themes-button,
-#unified-extensions-button,
 #unified-extensions-manage-extensions {
   list-style-image: url("extension.svg") !important;
+}
+
+#unified-extensions-button {
+  list-style-image: none !important;
+  background-image: url(extension.svg);
+  background-size: 16px;
+  background-repeat: no-repeat;
+  background-position: center center;
 }
 
 #zoom-out-button,
@@ -2294,3 +2305,57 @@ img[srcset="chrome://browser/skin/qrcode.svg"] {
 #share-tab-button {
   list-style-image: url(share.svg) !important;
 }
+
+#picture-in-picture-button {
+  background: url(pip-enter.svg) no-repeat center center !important;
+  -moz-context-properties: fill !important;
+  fill: var(--textSecondary) !important;
+
+  & .urlbar-icon {
+    list-style-image: none !important;
+  }
+}
+
+#context-use-mini-window {
+  --menu-image: url(media-pip.svg) !important;
+}
+
+#downloads-button[progress="true"] {
+  background-image: url(downloads.svg) !important;
+}
+
+.tab-icon-overlay[soundplaying] {
+  background-image: url(speaker2.svg) !important;
+  background-size: 10px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  list-style-image: none !important;
+}
+
+.urlbar-go-button {
+  list-style-image: none !important;
+  background-image: url(forward.svg) !important;
+  background-position: center center !important;
+  background-size: 14px !important;
+  background-repeat: no-repeat !important;
+  content: none !important;
+}
+
+#vertical-tabs-newtab-button image {
+  content: url(plus.svg);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -6,9 +6,9 @@
 */
 :root {
   --toolbarbutton-border-radius: 4px !important;
-  --toolbarbutton-inner-padding: 7px !important;
+  --toolbarbutton-padding-inner: 7px !important;
   --uc-toolbarbutton-inner-inline-padding: 12px !important;
-  --toolbarbutton-outer-padding: 2px !important;
+  --toolbarbutton-padding-outer: 2px !important;
   --tabs-navbar-shadow-size: 0px !important;
 }
 
@@ -19,24 +19,23 @@
 /*
   MARK: Toolbar buttons
 */
-#nav-bar .toolbarbutton-1>.toolbarbutton-icon {
-  width: calc(2 * var(--uc-toolbarbutton-inner-inline-padding) + 16px) !important;
+#nav-bar .toolbarbutton-1  {
+  >.toolbarbutton-icon {
+    width: calc(2 * var(--uc-toolbarbutton-inner-inline-padding) + 16px) !important;
+  }
+
+  /* Wide buttons (e.g. VPN) */
+  &:is(#ipprotection-button):not([overflowedItem="true"], [cui-areatype="panel"]) {
+    >.toolbarbutton-icon {
+        width: calc(2 * var(--uc-toolbarbutton-inner-inline-padding) + var(--size-image-small)) !important;
+      }
+  }
 }
 
 #nav-bar .toolbarbutton-1>.toolbarbutton-icon,
 #nav-bar .toolbarbutton-1>.toolbarbutton-text,
 #nav-bar .toolbarbutton-1>.toolbarbutton-badge-stack {
-  padding-inline: var(--uc-toolbarbutton-inner-inline-padding) !important;
-}
-
-/* move reload/stop icon to middle of button */
-#reload-button>.toolbarbutton-animatable-box,
-#stop-button>.toolbarbutton-animatable-box {
-  top: calc(50% - 10px) !important;
-}
-
-#nav-bar-customization-target :where(#reload-button, #stop-button)>.toolbarbutton-icon {
-  padding: var(--toolbarbutton-inner-padding) var(--uc-toolbarbutton-inner-inline-padding) !important;
+  padding: 8px !important;
 }
 
 toolbar .toolbaritem-combined-buttons {
@@ -53,12 +52,12 @@ toolbar .toolbaritem-combined-buttons {
 }
 
 .browser-toolbar #fxa-toolbar-menu-button>.toolbarbutton-badge-stack {
-  padding: var(--toolbarbutton-inner-padding) !important;
-  margin-inline: calc(var(--uc-toolbarbutton-inner-inline-padding) - var(--toolbarbutton-inner-padding)) !important;
+  padding: var(--toolbarbutton-padding-inner) !important;
+  margin-inline: calc(var(--uc-toolbarbutton-inner-inline-padding) - var(--toolbarbutton-padding-inner)) !important;
 }
 
 #TabsToolbar #fxa-toolbar-menu-button>.toolbarbutton-badge-stack {
-  margin-inline: calc(var(--uc-toolbarbutton-inner-inline-padding) - (var(--toolbarbutton-inner-padding) + 2px)) !important;
+  margin-inline: calc(var(--uc-toolbarbutton-inner-inline-padding) - (var(--toolbarbutton-padding-inner) + 2px)) !important;
 }
 
 #fxa-toolbar-menu-button {

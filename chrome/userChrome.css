@@ -180,6 +180,8 @@
   }
 }
 
+moz-promo {display: none!important;}
+
 /* ========== Override minimum window size limit ========== */
 
 :root:not([chromehidden~="toolbar"]) {
@@ -197,6 +199,7 @@
 
   --link-color: var(--accentAuto) !important;
   --attention-dot-color: transparent !important; /* Remove synced tabs bottom dot */
+  --sidebar-divider-image: unset !important; /* Remove white line from vertical tab divider */
 
 /* ========== Panel colors ========== */
 
@@ -226,6 +229,9 @@
   --button-text-color: var(--textPrimary) !important;
   --button-font-weight: 400 !important;
   --button-border: none !important;
+  --toolbarbutton-hover-background: var(--textButtonHover) !important;
+  --toolbox-background-image: unset !important;
+  --toolbox-background-color: transparent !important;
   
   --border-color-deemphasized: var(--cardOutline) !important;
   
@@ -269,6 +275,7 @@
   --button-text-color-destructive-selected: var(--textSecondary) !important;
   --button-background-color-destructive-disabled: var(--buttonDisabled) !important;
   --button-text-color-destructive-disabled: var(--textTertiary) !important;
+  --button-text-color-menu-disabled: var(--textTertiary) !important;
   
   --button-background-color-ghost-hover: var(--textButtonHover) !important;
   --focus-outline-width: 0 !important;
@@ -287,6 +294,9 @@
   --box-shadow-level-2: none !important;
   --box-shadow-level-3: none !important;
   --box-shadow-level-4: none !important;
+  --button-background-color-muted: var(--textButtonPressed) !important;
+  --toolbarbutton-opacity-disabled: 1 !important;
+  --button-background-color-muted: transparent !important;
 
 /* ========== Measures ========== */
 
@@ -302,6 +312,13 @@
   --border-radius-small: 4px !important;
   --urlbar-input-container-outline-breakout-focused: none !important;
   --urlbar-input-container-border: none !important;
+  --urlbar-background-border-radius: 4px !important;
+  --urlbar-background-border-open: none !important;
+  --urlbar-background-border: none !important;
+  --urlbar-background-box-shadow-open: none !important;
+  --urlbar-background-color-focus: transparent !important;
+  --urlbarview-border-radius: 4px !important;
+  --urlbarView-row-border-radius: 4px !important;
 }
 
 @media -moz-pref("widget.windows.mica") {
@@ -512,6 +529,7 @@ h1, h2, h3 {
 
 .tab-background {
   border-radius: 8px 8px 0 0 !important;
+  background-clip: padding-box !important;
 }
 
 /* ========== Fix space above tabs so that shadows can appear ========== */
@@ -587,12 +605,6 @@ toolbarbutton {
   & .tabbrowser-tab[pinned="true"]:last-of-type {
     margin-right: 7px !important;
   }
-}
-
-/* Active tab bottom corners when the window is inactive */
-.tab-background:is([selected], [multiselected]):-moz-window-inactive::before,
-.tab-background:is([selected], [multiselected]):-moz-window-inactive::after {
-  --uc-tab-corner-bg: light-dark(rgba(255,255,255,.95),rgba(255, 255, 255, .095)) !important;
 }
 
 /* ========== Ensure they won't appear elsewhere ========== */
@@ -1461,19 +1473,21 @@ tooltip,
 
 /* ========== URL bar bottom border when opened ========== */
 
-.urlbarView {
-  background-color: var(--searchDropdown) !important;
-  border-radius: 0 0 8px 8px !important;
-  background-image: var(--acrylic) !important;
-  clip-path: inset(0 -16px -24px -16px);
-}
+@media not -moz-pref('browser.nova.enabled') {
+  .urlbarView {
+    background-color: var(--searchDropdown) !important;
+    border-radius: 0 0 8px 8px !important;
+    background-image: var(--acrylic) !important;
+    clip-path: inset(0 -16px -24px -16px);
+  }
 
-.urlbarView-body-outer {
-  margin-top: -2px !important;
-  padding-top: 1px !important;
-}
-.urlbarView-row:first-of-type {
-  margin-top: 5px !important;
+  .urlbarView-body-outer {
+    margin-top: -2px !important;
+    padding-top: 1px !important;
+  }
+  .urlbarView-row:first-of-type {
+    margin-top: 5px !important;
+  }
 }
 
 /* ========== URL bar customization ========== */
@@ -1483,7 +1497,6 @@ tooltip,
   border: none !important;
   height: 30px !important;
   transform: translateY(1px) !important;
-  border-radius: 3px !important;
   transition: none !important;
 }
 .urlbar-input {
@@ -1492,9 +1505,11 @@ tooltip,
 
 /* ========== Open URL bar & results ========== */
 
-#urlbar[open]>.urlbar-background,
-#urlbar[breakout][breakout-extend][open] {
-  border-radius: 3px 3px 8px 8px !important;
+@media not -moz-pref('browser.nova.enabled') {
+  #urlbar[open]>.urlbar-background,
+  #urlbar[breakout][breakout-extend][open] {
+    border-radius: 3px 3px 8px 8px !important;
+  }
 }
 
 /* ========== Zoom percentage in the URL bar ========== */
@@ -1580,6 +1595,7 @@ richlistitem:active {
   display: none !important;
 }
 
+@media not -moz-pref('browser.nova.enabled') {
 #searchbar-new[open] {
   .urlbar-background {
     border: none !important;
@@ -1618,6 +1634,7 @@ richlistitem:active {
 .textbox-contextmenu .context-menu-add-engine label {
   margin-left: 6px !important;
 }*/
+}
 
 /* ========== Restyle the 'add search engine' overlay icon ========== */
 
@@ -1801,7 +1818,8 @@ menuitem {
 
 /* ========== Remove misleading 'report website issues' chevron ========== */
 
-#appMenu-report-broken-site-button::after {
+#appMenu-report-broken-site-button::after,
+#appMenu_help_reportBrokenSite::after{
   display: none !important;
 }
 
@@ -2363,6 +2381,41 @@ panel[type="autocomplete-richlistbox"] {
     & .downloadDetails {
       color: var(--textTertiary) !important;
     }
+  }
+}
+
+/* Excluded downloads */
+#downloadsListBox .download-state:not([exists="true"], [state="0"], [state="8"]) {
+  background-color: var(--disabledSearch) !important;
+  
+  color: var(--textDisabled) !important;
+  & .downloadDetails::before {
+    color: var(--textDisabled);
+  }
+  & .downloadTypeIcon{
+    opacity: .5;
+  }
+}
+/* Failed downloads */
+#downloadsListBox .download-state[state="2"] {
+  background-color: var(--criticalBG) !important;
+  
+  color: var(--textPrimary) !important;
+  & .downloadDetails::before {
+    color: var(--textSecondary);
+  }
+  & .downloadTypeIcon{
+    opacity: 1;
+  }
+}
+/* Caution downloads */
+#downloadsListBox .download-state[state="8"],
+#downloadsListBox .download-state[verdict="Insecure"]{
+  background-color: var(--cautionBG) !important;
+  
+  .downloadBlockedBadge {
+    fill: var(--cautionBadge) !important;
+    margin: 0 !important;
   }
 }
 
@@ -4195,14 +4248,14 @@ menupopup, panel {
 
 findbar {
   position: fixed !important;
-  top: var(--tab-min-height, 40px) !important; /* Positions it directly below the toolbars */
+  top: 120px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
   bottom: auto !important;
   margin: 0 !important;
   width: 51rem !important;
   height: 48px !important;
-  padding-block: 10px !important;
+  padding-block: 8px !important;
   background-image: var(--acrylic) !important;
   border-top: none !important;
   border-radius: 7px !important;
@@ -4211,6 +4264,8 @@ findbar {
   align-items: space-evenly !important;
   transition: width 333ms cubic-bezier(0, 0, 0, 1) !important;
   z-index: 9999 !important;
+  scrollbar-width: 0 !important;
+  overflow: hidden !important;
 
   &:has(.found-matches:not([hidden=""])) {
     width: 60rem !important;
@@ -4239,7 +4294,7 @@ findbar:not([hidden]) {
   border-color: light-dark(rgba(0,0,0,.08), rgba(255,255,255,.02)) !important;
   border-bottom-color: light-dark(rgba(0,0,0,.22), rgba(255,255,255,.45)) !important;
   border-top-color: light-dark(rgba(0,0,0,.08), rgba(255,255,255,.045)) !important;
-  margin-block: auto !important;
+
 
   &:hover {
     background-color: var(--searchHover) !important;
@@ -4260,6 +4315,10 @@ findbar:not([hidden]) {
   :root:not([lwtheme]) & {
     box-shadow: none !important;
   }
+}
+
+.findbar-find-next {
+  margin-left: 4px !important;
 }
 
 /* ========== change text to icons for smaller findbar ========== */
@@ -5040,7 +5099,7 @@ tree {
 /* ========== Notification buttons ========== */
 
 #notification-popup-box {
-  margin: 2px 4px 0 !important;
+  margin: -1px 4px 0 4px !important;
   border-radius: 4px !important;
   height: 24px !important;
 
@@ -5833,15 +5892,6 @@ html[windowtype="Toolkit:PictureInPicture"] {
     cursor: default !important;
   }
 }
-#picture-in-picture-button {
-  background: url(icons/media-pip.svg) no-repeat center center !important;
-  -moz-context-properties: fill !important;
-  fill: var(--textSecondary) !important;
-
-  & .urlbar-icon {
-    list-style-image: none !important;
-  }
-}
 
 #controls {
   & .control-button {
@@ -6136,12 +6186,12 @@ body:fullscreen {
   display: none !important;
 }
 
-/* Accurate implementation of the bottom accent border when url bar is focused */
-#urlbar[breakout="true"]:not([usertyping]) > .urlbar-background,
-#urlbar[breakout="true"]:not([usertyping]):focus-within >.urlbar-background {
+/* Accurate implementation of the accent bottom bar when url bar is focused */
+#urlbar[focused]:not([usertyping])  .urlbar-background,
+#urlbar[focused]:not([usertyping]):focus-within .urlbar-background {
   border-radius: 3px !important;
 }
-#urlbar[breakout="true"]:not([usertyping]):focus-within >.urlbar-background::after {
+#urlbar[focused]:not([usertyping]):focus-within .urlbar-background::after {
   content: '';
   width: 100%;
   height: 2px;
@@ -6540,8 +6590,9 @@ toolbarpaletteitem {
 
 :root:not([privatebrowsingmode="temporary"]) #nav-bar #fxa-toolbar-menu-button {
   & .toolbarbutton-badge-stack {
-    width: 33px !important;
-    height: 33px !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 1px 9px 0px 9px !important;
   }
 }
 
@@ -7068,13 +7119,15 @@ tooltip {
 .tab-background:is([selected], [multiselected]):-moz-window-inactive,
 #nav-bar:-moz-window-inactive,
 #PersonalToolbar:-moz-window-inactive,
-#sidebar-box:-moz-window-inactive {
+#sidebar-box:-moz-window-inactive,
+.tabbrowser-tab:is([selected], [multiselected]) > .tab-stack > .tab-background:-moz-window-inactive{
   background-color: var(--frameBG)  !important;
   --uc-tab-corner-bg: var(--frameBG) !important;
 }
-/* Tab requires special treatment since it becomes more translucent than expected when the window is inactive */
-.tabbrowser-tab:is([selected], [multiselected]) > .tab-stack > .tab-background:-moz-window-inactive {
-  background-color: light-dark(var(--frameBG),rgba(58,58,58,.6))  !important;
+/* Active tab bottom corners when the window is inactive */
+.tab-background:is([selected], [multiselected]):-moz-window-inactive::before,
+.tab-background:is([selected], [multiselected]):-moz-window-inactive::after {
+  --uc-tab-corner-bg: var(--frameBG) !important;
 }
 
 /* ========== Translator buttons ========== */
@@ -7408,10 +7461,12 @@ findbar:not([hidden]), #statuspanel-label, .user-agent {
 }
 
 @media not -moz-pref("sidebar.verticalTabs"){
-  .urlbarView {
-    background-color: var(--acrylicBackground) !important;
-    backdrop-filter: blur(60px) brightness(90%) saturate(200%) !important;
-    background-image: var(--acrylic) !important;
+  @media not -moz-pref('browser.nova.enabled') {
+    .urlbarView {
+      background-color: var(--acrylicBackground) !important;
+      backdrop-filter: blur(60px) brightness(90%) saturate(200%) !important;
+      background-image: var(--acrylic) !important;
+    }
   }
 }
 
@@ -8641,11 +8696,11 @@ tab-split-view-wrapper {
 }
 
 @media -moz-pref("uc.winui.pill-urlbar") {
-  #urlbar[breakout="true"]:not([usertyping]) > .urlbar-background, #urlbar[breakout="true"]:not([usertyping]):focus-within > .urlbar-background {
+  #urlbar[focused]:not([usertyping]) > .urlbar-background, #urlbar[focused]:not([usertyping]):focus-within > .urlbar-background {
     border-radius: 99px !important;
   }
-  #urlbar[breakout][breakout-extend][open],
-  #urlbar[breakout][breakout-extend][open] > .urlbar-background {
+  #urlbar[focused][open],
+  #urlbar[focused][open] > .urlbar-background {
     border-radius: 16px 16px 0 0 !important;
   }
   #identity-icon-box, #identity-box {
@@ -8656,8 +8711,8 @@ tab-split-view-wrapper {
   }
 
   /* Accent bottom border */
-  #urlbar[breakout][breakout-extend]:not([usertyping]) > .urlbar-background,
-  #urlbar[breakout][breakout-extend]:not([usertyping]):focus-within >.urlbar-background {
+  #urlbar[focused][open]:not([usertyping]) > .urlbar-background,
+  #urlbar[focused][open]:not([usertyping]):focus-within >.urlbar-background {
     border-radius: 16px !important;
   }
   .urlbar-background::after {
@@ -9733,10 +9788,10 @@ tab-split-view-wrapper {
   }
   
   .searchmode-switcher {
-    padding: 0 0 0 0 !important;
+    padding: 0 !important;
   }
 
-  /* Spacer on the right to drag the window */
+  /* Spacer on the right to drag the window instead of the left */
   #vertical-spacer {
     display: none !important;
   }
@@ -9746,18 +9801,28 @@ tab-split-view-wrapper {
   }
 
   /* Mini sidebar width */
+  #sidebar-container {
+    padding: 4px !important;
+    
+    &[sidebar-launcher-expanded]{
+      padding: 4px !important;
+    }
+  }
   #vertical-tabs {
-    margin-top: 7px !important;
-    margin-inline: 1px -1px !important;
-    padding: 0 !important;
+    margin: -2px !important;
 
     &:has(#tabbrowser-tabs[overflow]) {
-      margin-inline: -5px -5px !important;
+      margin-inline: -5px !important;
 
       & #vertical-tabs-newtab-button image {
         margin-left: 4px !important;
       }
     }
+  }
+  
+  /* Restore scroll bar */
+  #tabbrowser-arrowscrollbox {
+    padding-right: 6px !important;
   }
 
   :root:not([sizemode="maximized"]) #sidebar-container:has(#tabbrowser-tabs:not([expanded])) {
@@ -9802,7 +9867,7 @@ tab-split-view-wrapper {
       margin-inline: 1px -2px !important;
 
       &:not([pinned]) .tab-background {
-        margin-inline: 11px !important;
+        margin-inline: 11px 8px !important;
       }
       &:is([pinned]) {
         margin-inline: 1px 0 !important;
@@ -9844,32 +9909,14 @@ tab-split-view-wrapper {
   /* --- STATE: Non-Overflowing Tabs --- */
   /* Collapsed */
   #sidebar-container:has(#tabbrowser-tabs:not([expanded],[overflow])) {
-    width: 48px !important;
 
-    & .tabbrowser-tab:not([pinned]) .tab-content {
-      margin-left: -3px !important;
-    }
-
-    & .tabbrowser-tab {
-      margin-left: 2px !important;
-
-      & .tab-background {
-        width: 38px !important;
-        min-width: 38px !important;
-        max-width: 38px !important;
-        left: 1px !important;
-      }
-    }
   }
   
   /* Overlay the audio indicator onto the tab icon when there isn't enough space. */
   .tab-icon-overlay:not([crashed]):is([pinned], [sharing]),
   #tabbrowser-tabs[closebuttons="activetab"] .tab-icon-overlay:not([crashed]) {
     top: -7px !important;
-  }
-  /* Move the audio indicator to the right of the tab's icon. */
-  #tabbrowser-tabs:not([closebuttons="activetab"]) .tab-icon-overlay:not([pinned]) {
-    margin-inline: 24px 0 !important;
+    left: 6px !important;
   }
 
   /* Expanded */
@@ -9966,9 +10013,16 @@ tab-split-view-wrapper {
 
   /* --- Tab Content & Icons --- */
   /* Space between tab icons and titles. */
-  .tab-icon-stack {
-    width: 23px !important;
-    margin-left: 24px !important;
+  #sidebar-container {
+    & .tab-icon-stack {
+      margin-inline: auto !important;
+    }
+    &[sidebar-launcher-expanded] .tab-icon-stack {
+      margin-left: 21px !important;
+    }
+    &[sidebar-launcher-expanded] tab:not([pinned="true"]):first-of-type .tab-icon-stack {
+      margin-left: 22px !important;
+    }
   }
 
   .tab-throbber:not([pinned]),
@@ -9981,7 +10035,7 @@ tab-split-view-wrapper {
 
   /* Tab label clipped when not hovered */
   #tabbrowser-tabs .tabbrowser-tab:not(:hover) .tab-label {
-    clip-path: inset(0 16px 0 0) !important;
+    clip-path: inset(0 8px 0 0) !important;
   }
 
   /* Tab close button */
@@ -10061,12 +10115,6 @@ tab-split-view-wrapper {
         margin-left: 0 !important;
       }
     }
-  }
-
-  #tabbrowser-tabs[expanded] .tabbrowser-tab:first-of-type:not([pinned]) .tab-content,
-  #tabbrowser-tabs:not([overflow]) :where(#tabbrowser-arrowscrollbox .tabbrowser-tab:nth-child(1 of .tabbrowser-tab:not([hidden]))) {
-    margin-inline-start: 0 !important;
-    padding-left: 1px !important;
   }
 
   /* Remove separators between tabs */
@@ -11035,7 +11083,7 @@ tab-split-view-wrapper {
   
   @media -moz-pref("sidebar.verticalTabs") {
     .tabbrowser-tab:hover .tab-label {
-      clip-path: inset(0 16px 0 0) !important;
+      clip-path: inset(0 8px 0 0) !important;
     }
   }
 }
@@ -11769,6 +11817,7 @@ tab-split-view-wrapper {
     --chrome-content-separator-color: unset !important;
     --chrome-window-gap: 0px !important;
     --chrome-block-radius: 0px !important;
+    --border-radius-xlarge: 8px !important;
   }
 
   #browser {
@@ -11829,5 +11878,130 @@ tab-split-view-wrapper {
         margin-left: 3px !important;
       }
     }
+  }
+  
+  .urlbarView {
+    background-color: none !important;
+    backdrop-filter: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(60px) brightness(90%) saturate(200%) !important;
+    margin: -2px 0 0 -3px !important;
+    border-radius: 0 0 8px 8px !important;
+    background-color: var(--acrylicBackground) !important;
+    box-shadow: var(--genericShadow) !important;
+    background-image: var(--acrylic) !important;
+    padding: 0 3px 4px 3px !important;
+    max-width: unset !important;
+    width: calc(100% + 6px) !important;
+  }
+  
+  .urlbarView-row-inner {
+    color: var(--textPrimary) !important;
+    height: 18px !important;
+    min-height: unset !important;
+  }
+  .urlbarView-row {
+    margin-inline: 1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  
+  .urlbar-background {
+    margin-inline: 3px 4px !important;
+    clip-path: none !important;
+    margin-block: 2px 0 !important;
+  }
+  .urlbar:not([open]) .urlbar-background, 
+  #searchbar {
+    border-radius: 3px !important;
+    margin: 0 !important;
+  }
+  .urlbar:is([open]) .urlbar-background, 
+  #searchbar {
+    border-radius: 3px !important;
+    margin: 4px 4px !important;
+  }
+  /* Accent bottom border */
+  .urlbar:is([open]):focus-within .urlbarView::after {
+    content: '';
+    width: calc(100% + 2px);
+    height: 2px;
+    background-color: var(--accentAuto);
+    position: absolute;
+    display: inline;
+    margin-top: -2px;
+    margin-inline: -4px !important;
+    border-radius: 0 0 0 0;
+    z-index: 999 !important;
+  }
+  .urlbar .searchmode-switcher {
+    background-color: var(--textButtonHover) !important;
+    margin: 0 4px 1px 0 !important;
+    border-radius: 4px !important;
+  }
+  
+  .urlbar-input-box {
+    translate: 0 1px !important;
+  }
+  
+  .urlbarView-row-body-top {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-areas: "title url" !important;
+    align-items: center !important;
+  }
+
+  .urlbarView-row-body-top-no-wrap {
+    grid-area: title !important;
+    align-self: center !important;
+  }
+
+  .urlbarView-url {
+    grid-area: url !important;
+    justify-self: end !important;
+    align-self: center !important;
+  }
+  
+  .urlbar-icon.urlbar-go-button {
+    padding: 6px 8px !important;
+    margin-right: -2px !important;
+    margin-block: 0 4px !important;
+  }
+  
+  #searchbar-new .searchmode-switcher {
+    margin: 0 4px 0 0 !important;
+  }
+  #searchbar-new {
+    border: none !important;
+    margin: 0 0 0 0 !important;
+    height: 30px !important;
+    padding: 0 3px !important;
+    min-height: 0 !important;
+    max-height: 32px !important;
+    
+    & .urlbarView {
+      margin: 0px 0 0 0 !important;
+    }
+    & .urlbar-icon.urlbar-go-button {
+      margin-right: 0 !important;
+      margin-block: 0 !important;
+    }
+  }
+  
+  #trust-label {display: none !important;}
+  
+  toolbar .toolbarbutton-1 {
+    --toolbarbutton-icon-size: 32px!important;
+  }
+  
+  .urlbar-input, #urlbar-scheme, .searchbar-textbox {
+    color: var(--textPrimary) !important;
+  }
+  
+  /* Pop up window */
+  :root:not([theme-image-in-toolbox]) #urlbar, 
+  :root[theme-image-in-toolbox] #urlbar {
+    margin-inline: 2px !important;
   }
 }
